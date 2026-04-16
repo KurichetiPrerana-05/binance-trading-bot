@@ -1,21 +1,37 @@
 # 🚀 Binance Futures Trading Bot (Testnet)
 
-## 📌 Overview
-
-This project is a simplified trading bot built using Python that interacts with the Binance Futures Testnet (USDT-M). It allows users to place MARKET and LIMIT orders via a command-line interface (CLI) with proper validation, logging, and error handling.
+A full-stack trading bot built with Python that interacts with the Binance Futures Testnet (USDT-M).
+It supports CLI-based trading, advanced order types, and a modern Streamlit UI dashboard with live market data.
 
 ---
 
-## ⚙️ Features
+## 📌 Features
+
+### 🧠 Core Functionality
 
 * ✅ Place MARKET and LIMIT orders
-* ✅ Supports BUY and SELL operations
-* ✅ CLI-based input using argparse
-* ✅ Input validation for all parameters
-* ✅ Structured modular code
+* ✅ Support BUY and SELL operations
+* ✅ CLI-based interaction using argparse
+* ✅ Input validation and error handling
 * ✅ Logging of API requests, responses, and errors
-* ✅ Exception handling for robustness
-* ✅ Order status tracking with retry mechanism (handles testnet delays)
+
+---
+
+### ⚡ Advanced Features
+
+* 🔥 Stop-Limit order support
+* 🔄 Retry-based order status tracking
+* 📈 Real-time BTC price fetching
+* 📊 Live price chart visualization
+
+---
+
+### 💻 User Interface
+
+* 🌙 Dark-themed Streamlit dashboard
+* 📊 Live BTC price display
+* 📈 Real-time price chart (1-minute candles)
+* 📜 Order history tracking
 
 ---
 
@@ -30,34 +46,40 @@ trading_bot/
 │   ├── logging_config.py
 │   ├── cli.py
 │
+│── ui/
+│   └── app.py
+│
 │── logs/
 │   └── bot.log
 │
 │── main.py
 │── requirements.txt
 │── README.md
-│── .env
 ```
 
 ---
 
-## 🔑 Setup Instructions
+## ⚙️ Setup Instructions
 
-### 1. Clone the repository
+### 1️⃣ Clone Repository
 
 ```bash
-git clone <your-repo-link>
-cd trading_bot
+git clone https://github.com/YOUR_USERNAME/binance-trading-bot.git
+cd binance-trading-bot
 ```
 
-### 2. Create virtual environment
+---
+
+### 2️⃣ Create Virtual Environment
 
 ```bash
 python -m venv venv
-venv\Scripts\activate   # Windows
+venv\Scripts\activate
 ```
 
-### 3. Install dependencies
+---
+
+### 3️⃣ Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -71,27 +93,42 @@ Create a `.env` file:
 
 ```
 API_KEY=your_testnet_api_key
-API_SECRET=your_testnet_secret
+API_SECRET=your_testnet_secret_key
 BASE_URL=https://testnet.binancefuture.com
 ```
 
-👉 Generate keys from:
-https://testnet.binancefuture.com
+👉 Get keys from: https://testnet.binancefuture.com
 
 ---
 
-## ▶️ How to Run
+## ▶️ Usage
 
-### 🔹 MARKET Order
+### 🔹 Run CLI Bot
+
+#### MARKET Order
 
 ```bash
 python main.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.001
 ```
 
-### 🔹 LIMIT Order
+#### LIMIT Order
 
 ```bash
-python main.py --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.001 --price 60000
+python main.py --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.001 --price 75000
+```
+
+#### STOP-LIMIT Order
+
+```bash
+python main.py --symbol BTCUSDT --side BUY --type STOP_LIMIT --quantity 0.001 --price 75000 --stop_price 74500
+```
+
+---
+
+### 💻 Run Streamlit UI
+
+```bash
+python -m streamlit run ui/app.py
 ```
 
 ---
@@ -99,31 +136,24 @@ python main.py --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.001 --pric
 ## 📊 Sample Output
 
 ```
-📥 ORDER REQUEST
-Symbol   : BTCUSDT
-Side     : BUY
-Type     : MARKET
-Quantity : 0.001
-
-📊 FINAL RESULT
 🎯 Order executed successfully!
-Order ID      : 123456
+Order ID      : 13036376995
 Status        : FILLED
-Executed Qty  : 0.001
-Average Price : 73998.00
+Executed Qty  : 0.0010
+Average Price : 73905.50
 ```
 
 ---
 
 ## 📝 Logging
 
-All logs are stored in:
+Logs are stored in:
 
 ```
 logs/bot.log
 ```
 
-Logs include:
+Includes:
 
 * API requests
 * API responses
@@ -133,25 +163,26 @@ Logs include:
 
 ## ⚠️ Assumptions
 
-* Binance Futures Testnet is used (not real trading)
-* MARKET orders may initially show `NEW` due to testnet latency
-* Retry mechanism ensures updated order status
+* Uses Binance Futures Testnet (not real funds)
+* MARKET orders execute instantly
+* LIMIT/STOP orders depend on market conditions
+* Testnet may delay order execution
 
 ---
 
-## 🧠 Design Decisions
+## 🎯 Bonus Features Implemented
 
-* Modular architecture for scalability
-* Separate API, logic, validation, and CLI layers
-* Retry-based order tracking to handle asynchronous execution
-* Environment variables used for security
-
----
-
-## 🎯 Bonus Feature Implemented
-
-✔ Order status retry mechanism (auto-check until filled)
+✔ Stop-Limit Orders
+✔ Enhanced CLI UX (interactive prompts)
+✔ Streamlit UI Dashboard
 
 ---
+
+## 💡 Design Highlights
+
+* Modular architecture (separation of concerns)
+* Clean CLI + UI integration
+* Real-time data handling
+* Robust error handling & logging
 
 
